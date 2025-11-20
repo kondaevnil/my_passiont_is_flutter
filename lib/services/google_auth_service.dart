@@ -1,32 +1,49 @@
 import 'package:flutter/foundation.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class GoogleAuthService {
   static Future<UserCredential> signInWithGoogle() async {
     try {
-      // Create a new provider
-      GoogleAuthProvider googleProvider = GoogleAuthProvider();
-
-      // Add scopes if needed (optional)
-      googleProvider.addScope('https://www.googleapis.com/auth/userinfo.email');
-      googleProvider.addScope('https://www.googleapis.com/auth/userinfo.profile');
-
-      // For web, use signInWithPopup
       if (kIsWeb) {
+        GoogleAuthProvider googleProvider = GoogleAuthProvider();
+
+        googleProvider.addScope('https://www.googleapis.com/auth/userinfo.email');
+        googleProvider.addScope('https://www.googleapis.com/auth/userinfo.profile');
+
         return await FirebaseAuth.instance.signInWithPopup(googleProvider);
       } else {
-        // For mobile platforms, we would typically use the google_sign_in package
-        // But since we're focusing on web for now, we'll throw an error
-        throw UnsupportedError('Google Sign-In is only supported on web platform in this implementation');
+        final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+
+        if (googleUser == null) {
+          throw FirebaseAuthException(
+            code: 'sign_in_canceled',
+            message: 'Sign in was canceled by user',
+          );
+        }
+
+        final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+
+        final credential = GoogleAuthProvider.credential(
+          accessToken: googleAuth.accessToken,
+          idToken: googleAuth.idToken,
+        );
+
+        return await FirebaseAuth.instance.signInWithCredential(credential);
       }
     } catch (e) {
-      // Log error for debugging
       debugPrint('Error signing in with Google: $e');
       rethrow;
     }
   }
 
   static Future<void> signOut() async {
+    // Sign out from Firebase
     await FirebaseAuth.instance.signOut();
+    
+    // Sign out from Google Sign-In (for mobile platforms)
+    if (!kIsWeb) {
+      await GoogleSignIn().signOut();
+    }
   }
 }
