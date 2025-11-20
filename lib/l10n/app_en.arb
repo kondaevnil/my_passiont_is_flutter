@@ -1,0 +1,113 @@
+{
+  "@@locale": "en",
+  "appTitle": "Firebase Auth Demo",
+  "@appTitle": {
+    "description": "Title of the application"
+  },
+  "welcome": "Welcome",
+  "@welcome": {
+    "description": "Welcome greeting"
+  },
+  "login": "Login",
+  "@login": {
+    "description": "Login button text"
+  },
+  "register": "Register", 
+  "@register": {
+    "description": "Register button text"
+  },
+  "email": "Email",
+  "@email": {
+    "description": "Email field label"
+  },
+  "password": "Password",
+  "@password": {
+    "description": "Password field label"
+  },
+  "pleaseEnterEmail": "Please enter your email",
+  "@pleaseEnterEmail": {
+    "description": "Email validation error"
+  },
+  "pleaseEnterValidEmail": "Please enter a valid email",
+  "@pleaseEnterValidEmail": {
+    "description": "Email format validation error"
+  },
+  "pleaseEnterPassword": "Please enter your password",
+  "@pleaseEnterPassword": {
+    "description": "Password validation error"
+  },
+  "passwordTooShort": "Password must be at least 6 characters",
+  "@passwordTooShort": {
+    "description": "Password length validation error"
+  },
+  "signIn": "Sign In",
+  "@signIn": {
+    "description": "Sign in button text"
+  },
+  "signUp": "Sign Up",
+  "@signUp": {
+    "description": "Sign up button text"
+  },
+  "noAccountRegister": "No account? Register here",
+  "@noAccountRegister": {
+    "description": "Link to register page"
+  },
+  "haveAccountSignIn": "Already have an account? Sign in",
+  "@haveAccountSignIn": {
+    "description": "Link to sign in page"
+  },
+  "homePage": "Home Page",
+  "@homePage": {
+    "description": "Home page title"
+  },
+  "welcomeUser": "Welcome, {name}",
+  "@welcomeUser": {
+    "description": "Welcome message with user name",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "John"
+      }
+    }
+  },
+  "logout": "Logout",
+  "@logout": {
+    "description": "Logout button text"
+  },
+  "user": "User",
+  "@user": {
+    "description": "Default user name"
+  },
+  "errorOccurred": "An error occurred",
+  "@errorOccurred": {
+    "description": "Generic error message"
+  },
+  "userNotFound": "User with this email not found",
+  "@userNotFound": {
+    "description": "User not found error"
+  },
+  "wrongPassword": "Invalid password",
+  "@wrongPassword": {
+    "description": "Wrong password error"
+  },
+  "emailAlreadyInUse": "This email is already in use",
+  "@emailAlreadyInUse": {
+    "description": "Email already exists error"
+  },
+  "weakPassword": "Password is too weak",
+  "@weakPassword": {
+    "description": "Weak password error"
+  },
+  "invalidEmail": "Invalid email format",
+  "@invalidEmail": {
+    "description": "Invalid email error"
+  },
+  "signInWithGoogle": "Sign in with Google",
+  "@signInWithGoogle": {
+    "description": "Google sign in button text"
+  },
+  "orContinueWith": "or continue with",
+  "@orContinueWith": {
+    "description": "Text between email/password and Google sign in"
+  }
+}
